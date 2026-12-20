@@ -1,0 +1,28 @@
+version: 2
+
+updates:
+  # Weekly composer updates: one grouped PR with every minor/patch update
+  # (direct and transitive). Major versions are upgraded by hand.
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+      time: "22:00"
+      timezone: "America/New_York"
+    allow:
+      - dependency-type: "all"
+    groups:
+      composer-minor-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+      time: "22:00"
+      timezone: "America/New_York"
