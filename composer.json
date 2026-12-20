@@ -80,6 +80,9 @@
             "pestphp/pest-plugin": true,
             "php-http/discovery": true,
             "pixelfear/composer-dist-plugin": true
+        },
+        "platform": {
+            "php": "8.5.0"
         }
     },
     "minimum-stability": "dev",
